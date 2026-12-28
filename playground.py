@@ -1,6 +1,8 @@
 import pandas as pd
 
-df = pd.DataFrame({'A': [10, 20, 30]}, index=['x', 'y', 'z'])
+data = pd.read_csv("pandas/houses.csv")
 
-print(df.loc['x'])    # works, returns the 'x' row
-print(df)
+filter_price = data["Price"] > 30
+result_fil_price = data[filter_price]
+
+print(result_fil_price)
